@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%2300d4ff%22/><text y=%22.9em%22 font-size=%2270%22 x=%2220%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>E</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --teal: #00d4ff; --dark: #0f172a; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; --anim: all 0.4s ease; }
+        body.dark-theme { --bg: #0b1120; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            transition: var(--anim);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Keeps footer at bottom */
+        }
+        
+        /* Navigation Header */
+        header { 
+            background: #0f172a; 
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+
+        .logo-container { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none; 
+        }
+
+        .header-logo-img { 
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%; 
+            border: 2px solid var(--teal); 
+            object-fit: cover; 
+        }
+
+        .logo { color: white; font-size: 1.4rem; font-weight: 800; line-height: 1; }
+        .logo span { color: var(--teal); display: block; font-size: 1.3rem; }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: #94a3b8; font-size: 0.9rem; transition: 0.3s; font-weight: 600; }
+        .nav-links a.active { color: white; border-bottom: 2px solid var(--teal); }
+
+        /* Content Layout */
+        .wrapper { flex: 1; max-width: 700px; margin: 60px auto; padding: 0 20px; width: 100%; }
+        .contact-card { background: var(--card); padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        
+        h1 span { color: var(--teal); }
+
+        .reveal { animation: fadeInUp 0.8s forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-nav { color: var(--teal); text-decoration: none; font-weight: 600; cursor: pointer; display: inline-block; margin-bottom: 20px; }
+        
+        /* Form Styling */
+        form { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; }
+        input, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; background: var(--bg); color: var(--text); font-family: inherit; }
+        .btn-send { background: var(--teal); color: #0f172a; border: none; padding: 15px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn-send:hover { transform: translateY(-3px); filter: brightness(1.1); box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2); }
+
+        /* Social Section */
+        .social-connect { margin-top: 35px; text-align: center; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 25px; }
+        .fb-link { display: inline-flex; align-items: center; gap: 10px; color: #1877f2; text-decoration: none; font-weight: 800; font-size: 1.1rem; transition: 0.3s; }
+        .fb-link:hover { opacity: 0.8; }
+
+        /* Footer Style */
+        footer {
+            background: #0f172a;
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            width: 100%;
+        }
+        .footer-text { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+        .footer-text b { color: var(--teal); }
+
+        @media (max-width: 600px) {
+            .contact-card { padding: 25px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body class="dark-theme"> <header>
+        <a href="index.html" class="logo-container">
+            <img src="images3.png" alt="Logo" class="header-logo-img">
+            <div class="logo">WEB-<span>DESIGN</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </header>
+
+    <div class="wrapper reveal">
+        <a onclick="history.back()" class="back-nav">← Go Back</a>
+        
+        <div class="contact-card">
+            <h1>Contact <span>Owner</span></h1>
+            <p style="color: var(--muted); margin-top: 10px;">Send a direct message to my Gmail inbox.</p>
+
+            <form action="https://formspree.io/f/mdalgkra" method="POST">
+                <input type="text" name="name" placeholder="Your Full Name" required>
+                <input type="email" name="_replyto" placeholder="Your Gmail Address" required>
+                <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                <button type="submit" class="btn-send">Send to Gmail</button>
+            </form>
+
+            <div class="social-connect">
+                <p style="margin-bottom: 15px; font-size: 0.9rem; color: var(--muted);">Or connect with me on social media:</p>
+                <a href="https://www.facebook.com/ronielnyke" target="_blank" class="fb-link">
+                    Message me on Facebook
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-text">
+            &copy; Copyright 2026 | All rights reserved <br>
+            Developed by : <b>Roniel Nyke Gonzales</b>
+        </p>
+    </footer>
+
+    <script>
+        // Theme Persistence Script
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+</body>
+</html>

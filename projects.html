@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%2300d4ff%22/><text y=%22.9em%22 font-size=%2270%22 x=%2220%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>E</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --teal: #00d4ff; --dark: #0f172a; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; --anim: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        body.dark-theme { --bg: #0b1120; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            transition: var(--anim);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensures footer stays at bottom */
+        }
+        
+        /* Header & Logo */
+        header { 
+            background: #0f172a; 
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .header-logo-img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--teal); object-fit: cover; }
+        .logo { color: white; font-size: 1.4rem; font-weight: 800; line-height: 1; }
+        .logo span { color: var(--teal); display: block; font-size: 1.3rem; }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: #94a3b8; font-size: 0.9rem; transition: 0.3s; font-weight: 600; }
+        .nav-links a.active { color: white; border-bottom: 2px solid var(--teal); }
+
+        .wrapper { flex: 1; max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%; }
+        .reveal { animation: fadeInUp 0.8s forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-nav { color: var(--teal); text-decoration: none; font-weight: 600; cursor: pointer; display: inline-block; margin-bottom: 20px; }
+        
+        h1 span { color: var(--teal); }
+
+        /* Project Grid */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 20px; }
+        .project-card { background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid transparent; }
+        .project-card:hover { transform: translateY(-10px); border-color: var(--teal); box-shadow: 0 20px 40px rgba(0,212,255,0.15); }
+        
+        .img-holder { width: 100%; height: 200px; background: #cbd5e1; overflow: hidden; }
+        .img-holder img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .project-card:hover .img-holder img { transform: scale(1.1); }
+        
+        .project-content { padding: 25px; }
+        .tag { background: rgba(0, 212, 255, 0.1); color: var(--teal); padding: 5px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .project-content h3 { margin: 15px 0 10px; font-size: 1.25rem; }
+        .project-content p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; }
+        
+        .project-link { text-decoration: none; color: var(--teal); font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
+        .project-link:hover { text-decoration: underline; }
+
+        /* Footer Style */
+        footer {
+            background: #0f172a;
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            width: 100%;
+        }
+        .footer-text { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+        .footer-text b { color: var(--teal); }
+    </style>
+</head>
+<body class="dark-theme">
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="images3.png" alt="Logo" class="header-logo-img">
+            <div class="logo">WEB-<span>DESIGN</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </header>
+
+    <div class="wrapper reveal">
+        <a onclick="history.back()" class="back-nav">← Return to Previous Page</a>
+        
+        <div style="margin-bottom: 40px;">
+            <h1 style="font-size: 2.5rem;">Life <span>Portfolio</span></h1>
+            <p style="color: var(--muted);">Explore the technical solutions and creative projects I have led.</p>
+        </div>
+
+        <div class="project-grid">
+            <article class="project-card">
+                <div class="img-holder">
+                    <img src="images1.jpeg" alt="Data Analytics">
+                </div>
+                <div class="project-content">
+                    <span class="tag">Smart Solutions</span>
+                    <h3>Business Data Dashboard</h3>
+                    <p>Advanced real-time reporting system for monitoring company performance and growth metrics.</p>
+                    <a href="contact.html" class="project-link">Request to Visit <span>→</span></a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="img-holder">
+                    <img src="images2.jpeg" alt="Cloud Infrastructure">
+                </div>
+                <div class="project-content">
+                    <span class="tag">Networking</span>
+                    <h3>Secure Cloud Infra</h3>
+                    <p>Deployment of high-security server architectures for enterprise data protection.</p>
+                    <a href="contact.html" class="project-link">View Case Study <span>→</span></a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="img-holder">
+                    <img src="images.jpeg" alt="Web App">
+                </div>
+                <div class="project-content">
+                    <span class="tag">Web Dev</span>
+                    <h3>WEB-DESIGN SITE</h3>
+                    <p>A high-performance, fully responsive portfolio platform built with modern HTML/CSS/JS.</p>
+                    <a href="index.html" class="project-link">Home Page <span>→</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-text">
+            &copy; Copyright 2026 | All rights reserved <br>
+            Developed by : <b>Roniel Nyke Gonzales</b>
+        </p>
+    </footer>
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+</body>
+</html>

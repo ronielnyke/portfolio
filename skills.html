@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --teal: #00d4ff; --dark: #0f172a; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; --anim: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        body.dark-theme { --bg: #0b1120; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            transition: var(--anim);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Header & Circular Logo */
+        header { background: #0f172a; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .header-logo-img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--teal); object-fit: cover; }
+        .logo { color: white; font-size: 1.4rem; font-weight: 800; line-height: 1; }
+        .logo span { color: var(--teal); display: block; font-size: 1.3rem; }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: #94a3b8; font-size: 0.9rem; transition: 0.3s; font-weight: 600; }
+        .nav-links a.active { color: white; border-bottom: 2px solid var(--teal); }
+
+        .wrapper { flex: 1; max-width: 900px; margin: 40px auto; padding: 0 20px; width: 100%; }
+        .reveal { animation: fadeInUp 0.8s forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-nav { color: var(--teal); text-decoration: none; font-weight: 600; cursor: pointer; display: inline-block; margin-bottom: 20px; }
+        
+        .skills-card { background: var(--card); padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 span { color: var(--teal); }
+        .skill-item { margin-bottom: 25px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+        
+        .progress-line { width: 100%; height: 10px; background: #e2e8f0; border-radius: 10px; position: relative; overflow: hidden; }
+        body.dark-theme .progress-line { background: #334155; }
+        
+        .progress-line span { 
+            height: 100%; 
+            background: var(--teal); 
+            position: absolute; 
+            left: 0; 
+            top: 0; 
+            border-radius: 10px; 
+            width: 0; 
+            transition: width 1.5s cubic-bezier(1, 0, 0, 1); 
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Footer Fix */
+        footer {
+            background: #0f172a;
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            width: 100%;
+        }
+        .footer-text { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+        .footer-text b { color: var(--teal); }
+    </style>
+</head>
+<body onload="animateSkills()" class="dark-theme">
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="images3.png" alt="Logo" class="header-logo-img">
+            <div class="logo">WEB-<span>DESIGN</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html" class="active">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </header>
+
+    <div class="wrapper reveal">
+        <a onclick="history.back()" class="back-nav">← Go Back</a>
+        
+        <div class="skills-card">
+            <h1 style="margin-bottom: 10px;">Technical <span>Expertise</span></h1>
+            <p style="color: var(--muted); margin-bottom: 35px;">My proficiency in various technologies and industry tools.</p>
+
+            <div class="skill-item">
+                <div class="skill-info"><span>Web Development (HTML/CSS/JS)</span><span>95%</span></div>
+                <div class="progress-line"><span data-width="95%"></span></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info"><span>Network Security & Infrastructure</span><span>88%</span></div>
+                <div class="progress-line"><span data-width="88%"></span></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info"><span>Cloud Computing (AWS/Azure)</span><span>82%</span></div>
+                <div class="progress-line"><span data-width="82%"></span></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info"><span>UI/UX Design</span><span>75%</span></div>
+                <div class="progress-line"><span data-width="75%"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-text">
+            &copy; Copyright 2026 | All rights reserved <br>
+            Developed by : <b>Roniel Nyke Gonzales</b>
+        </p>
+    </footer>
+
+    <script>
+        function animateSkills() {
+            const bars = document.querySelectorAll('.progress-line span');
+            bars.forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width');
+            });
+        }
+        if (localStorage.getItem('theme') === 'dark') { document.body.classList.add('dark-theme'); }
+    </script>
+</body>
+</html>
